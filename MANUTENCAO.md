@@ -21,7 +21,7 @@ No WSL, a partir da raiz do workspace:
 ```bash
 bash battle-orchestrator/empacotar.sh --conferir-kit      # código 1 se alguma cópia divergir
 bash battle-orchestrator/empacotar.sh --sincronizar-kit   # copia de novo para este repositório
-python3 .claude/skills/boca-gerenciar-engine/scripts/testar_kits.py --copias   # confere estas e as outras cópias do workspace
+python3 .claude/skills/jogo-engine/scripts/testar_kits.py --copias   # confere estas e as outras cópias do workspace
 ```
 O caminho do kit vem de `GAMEJAM_KIT_DIR` (padrão `../Starter-Kit-Game-Jam`, relativo ao orchestrator).
 
@@ -49,13 +49,13 @@ O `empacotar_kit.py`, neste repositório, é a **fonte única** do `starter_kit.
 
 Quem o usa:
 - **o build da imagem** (GHCR), que faz checkout deste repositório (secret `KIT_TOKEN`), gera o zip na hora e registra o commit do kit no `manifest.json`. Nada do kit fica versionado no Boca-Game-Jam-Pet;
-- **a skill `boca-desafio`**, que importa este módulo;
+- **a skill `jogo-desafio`**, que importa este módulo;
 - **o `test_orchestrator.py`**, que gera o zip a cada simulação.
 
 ```bash
 python3 Starter-Kit-Game-Jam/empacotar_kit.py --saida /tmp/starter_kit.zip  # direto
-python3 .claude/skills/boca-desafio/scripts/desafio.py --starter            # mock-data/assets/starter_kit.zip (local, fora do git)
-python3 .claude/skills/boca-desafio/scripts/desafio.py --conferir           # obrigatórios, proibidos e o PDF
-python3 .claude/skills/boca-gerenciar-engine/scripts/testar_kits.py         # templates, ajudantes e NPCs
+python3 .claude/skills/jogo-desafio/scripts/desafio.py --starter            # mock-data/assets/starter_kit.zip (local, fora do git)
+python3 .claude/skills/jogo-desafio/scripts/desafio.py --conferir           # obrigatórios, proibidos e o PDF
+python3 .claude/skills/jogo-engine/scripts/testar_kits.py         # templates, ajudantes e NPCs
 ```
 Mudou o kit? Commit e push aqui, depois publique as imagens. Um push neste repositório não dispara a publicação: rode o workflow do Boca-Game-Jam-Pet manualmente ou crie uma tag `v*`.

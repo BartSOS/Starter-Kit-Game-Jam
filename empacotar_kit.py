@@ -9,7 +9,7 @@ configuração do VS Code em .vscode/) e os caches.
 
 Quem usa:
   - o build da imagem web do Boca-Game-Jam-Pet (Dockerfile, estágio dist);
-  - a skill boca-desafio (desafio.py --starter e --conferir importam este módulo).
+  - a skill jogo-desafio (desafio.py --starter e --conferir importam este módulo).
 
 Uso:
     python3 empacotar_kit.py --saida starter_kit.zip [--pasta DIR]
