@@ -59,3 +59,11 @@ python3 .claude/skills/jogo-desafio/scripts/desafio.py --conferir           # ob
 python3 .claude/skills/jogo-engine/scripts/testar_kits.py         # templates, ajudantes e NPCs
 ```
 Mudou o kit? Commit e push aqui, depois publique as imagens. Um push neste repositório não dispara a publicação: rode o workflow do Boca-Game-Jam-Pet manualmente ou crie uma tag `v*`.
+
+## API das equipes em português (desde 11/11/2026)
+- `pensar` recebe `Estado` (`frame`, `eu`, `inimigos`, `perigos`, `itens`, `pontos`) e devolve `Acao` (`mover`, `direcao`, `angulo_torre`, `atirar`, `ligar_escudo`).
+- Cada linguagem tem um arquivo de apoio em `battle-orchestrator/wrappers/`.
+- Engine, protocolo e replay seguem em inglês.
+- A API antiga (inglês, JSON cru) não é mais aceita, e mudanças futuras não mantêm compatibilidade.
+- As mensagens do validador estão em `ERROS_VALIDADOR.md`.
+- O PDF do enunciado não foi atualizado para essa API (decisão do usuário).
